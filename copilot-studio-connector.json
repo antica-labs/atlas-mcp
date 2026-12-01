@@ -1,0 +1,103 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "ATLAS Legal",
+    "description": "European law firm practice governance connector for ATLAS Legal (atlas-legal.lu): litigation readiness, procedural deadlines, conflict clearance, CARPA escrow reconciliation, and Bar counsel sign-off.",
+    "version": "1.2.0",
+    "contact": {
+      "name": "Antica Labs",
+      "url": "https://atlas-legal.lu/contact",
+      "email": "contact@atlas-legal.lu"
+    },
+    "x-logo": {
+      "url": "https://raw.githubusercontent.com/antica-labs/atlas-mcp/main/assets/logo.png",
+      "backgroundColor": "#0B2545"
+    }
+  },
+  "host": "atlas-legal.lu",
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json",
+    "text/event-stream"
+  ],
+  "paths": {
+    "/api/mcp": {
+      "post": {
+        "summary": "ATLAS Legal Remote MCP Server",
+        "description": "Law firm practice KPIs, litigation matter readiness, procedural deadlines, and CARPA reconciliation.",
+        "x-ms-agentic-protocol": "mcp-streamable-1.0",
+        "operationId": "InvokeMCP",
+        "responses": {
+          "200": {
+            "description": "Streamable HTTP MCP JSON-RPC response"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {},
+  "parameters": {},
+  "responses": {},
+  "securityDefinitions": {
+    "oauth2-auth": {
+      "type": "oauth2",
+      "flow": "accessCode",
+      "authorizationUrl": "https://atlas-legal.lu/api/oauth/authorize",
+      "tokenUrl": "https://atlas-legal.lu/api/oauth/token",
+      "scopes": {
+        "dossiers:read": "dossiers:read",
+        "clients:read": "clients:read",
+        "deadlines:read": "deadlines:read",
+        "billing:read": "billing:read",
+        "documents:read": "documents:read",
+        "carpa:read": "carpa:read",
+        "mcp:invoke": "mcp:invoke"
+      }
+    }
+  },
+  "security": [
+    {
+      "oauth2-auth": [
+        "dossiers:read",
+        "clients:read",
+        "deadlines:read",
+        "billing:read",
+        "documents:read",
+        "carpa:read",
+        "mcp:invoke"
+      ]
+    }
+  ],
+  "tags": [],
+  "x-logo": "https://raw.githubusercontent.com/antica-labs/atlas-mcp/main/assets/logo.png",
+  "x-support-email": "contact@atlas-legal.lu",
+  "x-icon-brand-color": "#0B2545",
+  "x-ms-connector-metadata": [
+    {
+      "propertyName": "Website",
+      "propertyValue": "https://atlas-legal.lu"
+    },
+    {
+      "propertyName": "Privacy policy",
+      "propertyValue": "https://atlas-legal.lu/confidentialite"
+    },
+    {
+      "propertyName": "Terms of service",
+      "propertyValue": "https://atlas-legal.lu/cgu"
+    },
+    {
+      "propertyName": "Support email",
+      "propertyValue": "contact@atlas-legal.lu"
+    },
+    {
+      "propertyName": "Logo URL",
+      "propertyValue": "https://raw.githubusercontent.com/antica-labs/atlas-mcp/main/assets/logo.png"
+    }
+  ]
+}

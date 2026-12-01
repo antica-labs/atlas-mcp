@@ -1,0 +1,24 @@
+{
+  "name": "atlas-legal",
+  "version": "1.2.0",
+  "description": "European law firm practice governance connector for ATLAS Legal (atlas-legal.lu): litigation readiness, procedural deadlines, conflict clearance, CARPA escrow reconciliation, and Bar counsel sign-off.",
+  "author": {
+    "name": "Antica Labs",
+    "email": "contact@atlas-legal.lu",
+    "url": "https://atlas-legal.lu"
+  },
+  "homepage": "https://atlas-legal.lu",
+  "repository": "https://github.com/antica-labs/atlas-mcp",
+  "license": "MIT",
+  "keywords": [
+    "legal",
+    "law-firm",
+    "practice-management",
+    "carpa",
+    "deadlines",
+    "luxembourg",
+    "france",
+    "mcp"
+  ],
+  "logo": "assets/logo.svg"
+}
